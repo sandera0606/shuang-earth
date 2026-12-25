@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 
 const ISS_URL = "https://api.wheretheiss.at/v1/satellites/25544"
 
-export function fetchIssData(){
+export function useIss(){
   const [data, setData] = useState(null);
   useEffect(()=>{
     let ignore = false
@@ -26,7 +26,7 @@ export function fetchIssData(){
 
     fetchData();
 
-    const id = setInterval(fetchData, 5000)
+    const id = setInterval(fetchData, 10000)
 
     return()=>{
       ignore = true
