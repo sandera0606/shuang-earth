@@ -6,6 +6,7 @@ import { Canvas, useLoader } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { TextureLoader } from 'three'
 import { latLonToPosition } from './math.js'
+import { ISS } from './Iss.jsx'
 
 function Scene(){
   const colorMap = useLoader(TextureLoader, './earth-texture.jpg');
@@ -20,18 +21,6 @@ function Scene(){
         emissive= {0xffffff}
         emissiveIntensity={1.5}
         roughness={1}
-      />
-    </mesh>
-
-    <mesh
-      position={latLonToPosition(43.7, -79.4, 1)}
-    >
-      <sphereGeometry
-        args={[0.03, 16, 16]} 
-      />
-      <meshStandardMaterial 
-        color={"red"}
-        emissive={0xff0000}
       />
     </mesh>
   </>)
@@ -51,6 +40,7 @@ function App() {
             enableDamping={true}
             
           />
+          {data && <ISS position={latLonToPosition(data.latitude, data.longitude, 1 + data.altitude / 6371)} />}
         </Canvas>
           <div className="info">
             <h2>International Shuang Station</h2>
