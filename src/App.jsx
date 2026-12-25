@@ -5,6 +5,7 @@ import { Suspense } from 'react'
 import { Canvas, useLoader } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { TextureLoader } from 'three'
+import { latLonToPosition } from './math.js'
 
 function Scene(){
   const colorMap = useLoader(TextureLoader, './earth-texture.jpg');
@@ -12,12 +13,25 @@ function Scene(){
     <ambientLight intensity={1} />
     <directionalLight position={[5, 3, 5]} intensity={2} />
     <mesh>
-      <sphereGeometry args={[1, 16, 16]} />
+      <sphereGeometry args={[1, 10, 10]} />
       <meshStandardMaterial
         map={colorMap}
         emissiveMap={colorMap}
         emissive= {0xffffff}
         emissiveIntensity={1.5}
+        roughness={1}
+      />
+    </mesh>
+
+    <mesh
+      position={latLonToPosition(43.7, -79.4, 1)}
+    >
+      <sphereGeometry
+        args={[0.03, 16, 16]} 
+      />
+      <meshStandardMaterial 
+        color={"red"}
+        emissive={0xff0000}
       />
     </mesh>
   </>)
@@ -29,7 +43,7 @@ function App() {
   return(
     <>
       <div className="canvas">
-        <Canvas>
+        <Canvas dpr={0.9} gl={{ antialias: false }}>
           <Scene />
           <OrbitControls
             enablePan={false}
@@ -39,7 +53,7 @@ function App() {
           />
         </Canvas>
           <div className="info">
-            <h2>ISS Data</h2>
+            <h2>International Shuang Station</h2>
             {data ? (
               <div>
                 <p>Latitude: {data.latitude.toFixed(2)}°</p>

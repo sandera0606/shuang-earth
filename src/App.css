@@ -1,6 +1,7 @@
 .canvas{
   height: 100vh;
   background: black;
+  image-rendering: pixelated;
 }
 
 .info {
